@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=CardputerFIDO Store
+Comment=Experimental FIDO2 and U2F authenticator
+Exec=/usr/bin/cardputerfido-store
+Icon=share/images/cardputerfido-store.png
+Terminal=false
+Categories=Utility;Security;
+StartupNotify=false

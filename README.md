@@ -1,6 +1,13 @@
 # CardputerFIDO
 
-**1.0-dev · Experimental development build**
+**App Store preview · 1.0-dev**
+
+For the unprivileged Debian package, see [Store build and limitations](store/README.md).
+USB operation requires a dedicated interface provided by the platform and
+has not been verified on stock firmware. Do not use the installation or
+update scripts below for this package.
+
+## Standalone build
 
 **USB identifier assignment is pending.** This source package has no
 default USB vendor or product ID. You can run the local regression tests

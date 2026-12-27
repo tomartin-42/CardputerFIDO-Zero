@@ -137,13 +137,18 @@ def unlock():
         return False
 
 
-def main():
+def main(usb_preflight=None):
     try:
         while True:
             try:
                 selected = main_menu()
 
                 if selected == 0:
+                    if usb_preflight is not None and not usb_preflight():
+                        lock_vault()
+                        show_message("USB unavailable",
+                                     ["FIDO interface required", "Check device setup"], RED)
+                        continue
                     if unlock():
                         try:
                             try:

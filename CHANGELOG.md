@@ -2,6 +2,13 @@
 
 ## 1.0-dev (unreleased)
 
+### Cardputer Zero AppStore preview
+
+- Build a separate arm64 Debian package that runs under the launcher user.
+- Keep the preview vault and desktop entry separate from the standalone build.
+- Require an existing dedicated FIDO HID interface. Stock firmware support
+  and physical USB operation remain unverified.
+
 ### Distribution
 
 - Include the MIT license in the package and verify it during installation.

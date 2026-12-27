@@ -40,7 +40,7 @@ class Vault:
 
             password = password_reader("Master Password")
             if password is None:
-                raise InterruptedError("Desbloqueo cancelado")
+                raise InterruptedError("Unlock cancelled")
 
             self.key = self.derive_key(password)
 
@@ -61,7 +61,7 @@ class Vault:
         confirm = password_reader("Confirm Password")
 
         if password is None or confirm is None:
-            raise InterruptedError("Creacion cancelada")
+            raise InterruptedError("Creation cancelled")
 
         if password != confirm:
             raise ValueError("Passwords do not match")
@@ -132,14 +132,14 @@ class Vault:
         )
 
         if new_password is None:
-            raise InterruptedError("Cambio cancelado")
+            raise InterruptedError("Change cancelled")
 
         confirm = password_reader(
             "Confirm Password"
         )
 
         if confirm is None:
-            raise InterruptedError("Cambio cancelado")
+            raise InterruptedError("Change cancelled")
 
         if new_password != confirm:
             raise ValueError(

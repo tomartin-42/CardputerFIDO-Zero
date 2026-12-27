@@ -1,0 +1,20 @@
+{
+  "app_name": "CardputerFIDO Store",
+  "package_name": "cardputerfido-store",
+  "version": "1.0~dev1",
+  "store": {
+    "summary": "Experimental FIDO2 and U2F authenticator for Cardputer Zero",
+    "description": "Requires a separately provisioned FIDO USB interface and a USB host. This build cannot switch USB modes. Uses a separate encrypted vault and the built-in keyboard and screen. For disposable test accounts only. Keep another sign-in method. No independent audit or FIDO certification.",
+    "categories": ["Security", "Hardware & IoT"],
+    "screenshots": ["screenshots/menu.png", "screenshots/confirmation.png"],
+    "icon": "integration/cardputerfido.png",
+    "license": "MIT",
+    "source_repo": "https://github.com/tomartin-42/CardputerFIDO-Zero",
+    "author": {"github": "tomartin-42", "display_name": "tomartin"},
+    "share_code": "FIDO",
+    "permissions": {
+      "camera": false, "microphone": false, "imu": false, "network": false,
+      "additional_hardware": true, "background_service": false, "external_display": false
+    }
+  }
+}

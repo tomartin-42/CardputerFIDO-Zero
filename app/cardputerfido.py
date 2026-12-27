@@ -18,9 +18,8 @@ from display import show_ready
 import os
 import struct
 import secrets
-from credentials import make_credential, get_assertion, load_credentials, credentials
+from credentials import make_credential, get_assertion, credentials
 
-DEVICE = "/dev/hidg2"
 BROADCAST = 0xFFFFFFFF
 
 channels = set()
@@ -356,7 +355,11 @@ def run_fido(device):
     fd = None
     try:
         keyboard = find_keyboard()
-        fd = os.open(device, os.O_RDWR | os.O_NONBLOCK)
+        # A platform-managed endpoint is already open and verified.
+        if isinstance(device, int):
+            fd = os.dup(device)
+        else:
+            fd = os.open(device, os.O_RDWR | os.O_NONBLOCK)
         nav = Navigation(keyboard)
 
         print(f"CardputerFIDO v{VERSION}", flush=True)
@@ -407,13 +410,3 @@ def run_fido(device):
         finally:
             if keyboard is not None:
                 keyboard.close()
-
-
-if __name__ == "__main__":
-    try:
-        load_credentials()
-        run_fido(DEVICE)
-
-    except Exception as e:
-        print("Error:", type(e).__name__, flush=True)
-        raise SystemExit(1)
