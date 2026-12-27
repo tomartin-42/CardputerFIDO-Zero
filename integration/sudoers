@@ -1,0 +1,2 @@
+# Example only. The installer generates this rule for the detected APPLaunch user.
+# USERNAME ALL=(root) NOPASSWD: /usr/local/bin/cardputerfido ""

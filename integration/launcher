@@ -1,0 +1,28 @@
+#!/bin/bash
+
+set -euo pipefail
+
+if [ "$EUID" -ne 0 ]; then
+    echo "CardputerFIDO requires root privileges"
+    exit 1
+fi
+
+if [ "$#" -ne 0 ]; then
+    exit 1
+fi
+
+cleanup() {
+    trap '' TERM INT HUP
+
+    /usr/bin/systemctl stop cardputerfido.service
+
+    exit 0
+}
+
+trap cleanup TERM INT HUP
+
+/usr/bin/systemctl start --wait cardputerfido.service &
+
+pid=$!
+
+wait "$pid"

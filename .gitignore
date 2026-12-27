@@ -1,0 +1,39 @@
+# Credential vaults and secrets
+credentials.enc*
+*.pem
+*.key
+.env
+.env.*
+secrets/
+
+# Local AI agent instructions
+AGENTS.md
+HANDOFF.md
+.codex/
+.opencode/
+
+# Development backups
+*.pre-*
+*.bak
+*.backup
+*-review.txt
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Build and distribution
+build/
+dist/
+releases/
+*.tar.gz
+
+# Editor and temporary files
+.vscode/
+.idea/
+*.swp
+*.tmp

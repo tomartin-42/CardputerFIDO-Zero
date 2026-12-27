@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=CardputerFIDO
+Comment=FIDO2 USB Security Key
+Exec=/usr/bin/sudo -n /usr/local/bin/cardputerfido
+Icon=share/images/cardputerfido.png
+Terminal=false
+Categories=Utility;
+StartupNotify=false

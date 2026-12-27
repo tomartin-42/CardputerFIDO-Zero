@@ -1,0 +1,38 @@
+[Unit]
+ConditionPathExists=!/var/lib/cardputerfido-maintenance/pending.json
+Description=CardputerFIDO USB Security Key v0.9.4
+After=user@1000.service cardputerfido-dev.service
+Requires=user@1000.service
+Conflicts=cardputerfido-dev.service
+
+[Service]
+Type=exec
+User=root
+Group=root
+
+WorkingDirectory=/opt/cardputerfido
+
+Environment=HOME=/root
+Environment=LANG=C.UTF-8
+Environment=PATH=/usr/sbin:/usr/bin:/sbin:/bin
+
+UMask=0077
+
+RuntimeDirectory=cardputerfido
+RuntimeDirectoryMode=0700
+RuntimeDirectoryPreserve=yes
+
+
+ExecStartPre=/usr/bin/python3 -E -s /opt/cardputerfido/recover-usb.py prepare
+
+ExecStart=/usr/bin/flock -n -F /run/cardputerfido.lock /usr/bin/python3 -E -s -u /opt/cardputerfido/app.py
+
+ExecStopPost=/usr/bin/python3 -E -s /opt/cardputerfido/recover-usb.py recover
+
+
+KillSignal=SIGTERM
+TimeoutStopSec=15
+Restart=no
+
+StandardOutput=journal
+StandardError=journal
